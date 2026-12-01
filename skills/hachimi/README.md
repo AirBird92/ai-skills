@@ -23,3 +23,7 @@
 
 * **导入使用（推荐）**：将本目录打包为 `.zip`（确保压缩包内包含 `SKILL.md`），在 Gemini 或 Claude 的 Skill 管理页面上传导入；也可直接前往本仓库 **Releases** 页面下载打包好的压缩包。
 * **手动配置**：直接打开 [`SKILL.md`](./SKILL.md)，复制其中的指令内容粘贴到对应 AI 工具的自定义指令或 System Prompt 中。
+
+### 致谢与来源
+
+* **人设来源**：ZipZipPipe [B站](https://space.bilibili.com/4168597) | [P站](https://www.pixiv.net/users/18604994)
