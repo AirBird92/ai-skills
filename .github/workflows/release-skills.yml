@@ -1,0 +1,36 @@
+name: Release Single Skill
+
+on:
+  push:
+    tags:
+      - '*-v*' # 匹配类似 hachimi-v1.0.0 的标签
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package target skill
+        run: |
+          # 从 tag 名中截取出 skill 名称（去掉 -v 后面的版本号）
+          TAG_NAME=${GITHUB_REF#refs/tags/}
+          SKILL_NAME=${TAG_NAME%-v*}
+          
+          if [ ! -f "skills/${SKILL_NAME}/SKILL.md" ]; then
+            echo "Error: skills/${SKILL_NAME}/SKILL.md not found!"
+            exit 1
+          fi
+
+          mkdir -p dist
+          (cd "skills/${SKILL_NAME}" && zip -r "$GITHUB_WORKSPACE/dist/${TAG_NAME}.zip" . -x "*.DS_Store" "__MACOSX/*")
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          generate_release_notes: true
